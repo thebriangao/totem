@@ -79,9 +79,9 @@ export function registerCoachAsk(server: McpServer, client: WhoopClient, timing:
     {
       name: TOOL,
       description:
-        "Ask WHOOP Coach (AI) and wait for the reply (up to ~50 s). One thread per agent per day; thread continues one from " +
-        "whoop_coach_history. Agents daily_outlook and day_in_review generate or open the current cycle's report and take no message. The " +
-        "coach can really create, edit and delete activities when asked (listed in actions); a saved memory shows only in the reply text. " +
+        "Ask WHOOP Coach; waits up to ~50 s. One thread per agent/day; thread continues whoop_coach_history. " +
+        "daily_outlook/day_in_review open or generate this cycle's report without a message. " +
+        "The coach can create/edit/delete activities (see actions); a saved memory shows only in the reply text. " +
         "Previews unless confirm:true.",
       input: coachAskInput,
       annotations: openWorld(WRITE_DESTRUCTIVE),

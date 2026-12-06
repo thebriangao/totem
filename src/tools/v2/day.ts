@@ -50,10 +50,10 @@ export function registerDay(server: McpServer, client: WhoopClient): void {
     {
       name: NAME,
       description:
-        "One cycle day (default today): scores, main sleep, strain, calories, steps, activities and, today, the live state. sleep_plan " +
-        "is today only. hr: heart rate every 10 min, or a window via hr_from/hr_to (1-min steps up to 5 h, 6 s up to 30 min). " +
-        "end_date: a table of daily recovery, HRV, RHR, sleep, strain, calories and HR instead. Scores are null while calibrating. " +
-        "Never reuse the cycle id: sleep edits change it.",
+        "Cycle day (default today): scores, main sleep, strain, calories, steps, activities; live state and sleep_plan today only. " +
+        "hr: 10-min heart rate, or hr_from/hr_to window (1-min steps ≤5 h, 6 s ≤30 min). " +
+        "end_date instead returns daily recovery, HRV, RHR, sleep, strain, calories and HR rows. Calibrating scores are null. " +
+        "Never reuse cycle ids: sleep edits change them.",
       input: {
         date: z.iso.date().optional(),
         end_date: z.iso.date().optional().describe("Table from date: default 30 days, max 180"),

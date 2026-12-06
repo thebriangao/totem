@@ -1,4 +1,4 @@
-// The v2 tool surface: 41 tools (24 read, 17 write) and 5 catalog resources.
+// The v2 tool surface: 42 tools (24 read, 18 write) and 5 catalog resources.
 // Reads are consolidated (one tool per question a person asks); writes stay
 // split by risk so each tool's MCP annotation means something.
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -46,6 +46,7 @@ import { registerSmartAlarm } from "./v2/smart_alarm.js";
 import { registerSmartAlarmSet } from "./v2/smart_alarm_set.js";
 import { registerProfile } from "./v2/profile.js";
 import { registerHealth } from "./v2/health.js";
+import { registerLabsUpload } from "./v2/labs_upload.js";
 import { registerProfileUpdate } from "./v2/profile_update.js";
 import { registerHrZonesSet } from "./v2/hr_zones_set.js";
 import { registerPreferences } from "./v2/preferences.js";
@@ -71,7 +72,7 @@ export const READ_TOOLS: readonly Register[] = [
   registerCommunity,
 ];
 
-/** Write tools (17), whoop_raw included. Each previews unless confirm:true. */
+/** Write tools (18), whoop_raw included. Each previews unless confirm:true. */
 export const WRITE_TOOLS: readonly Register[] = [
   registerActivityLog, registerActivityEdit, registerActivityDelete,
   registerLiftLog, registerLiftTemplate, registerLiftExerciseSet,
@@ -79,6 +80,7 @@ export const WRITE_TOOLS: readonly Register[] = [
   registerCoachAsk, registerMemorySet,
   registerWeightLog, registerCycleLog, registerWeeklyPlanSet,
   registerSmartAlarmSet, registerProfileUpdate, registerHrZonesSet, registerPreferencesSet,
+  registerLabsUpload,
   registerRaw,
 ];
 

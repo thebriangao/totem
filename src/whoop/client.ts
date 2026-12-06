@@ -465,10 +465,12 @@ export class WhoopClient {
       ...deviceHeaders(),
       authorization: `Bearer ${token}`,
     };
-    let bodyString: string | undefined;
-    if (body !== undefined) {
+    let requestBody: string | FormData | undefined;
+    if (body instanceof FormData) {
+      requestBody = body;
+    } else if (body !== undefined) {
       headers["content-type"] = "application/json";
-      bodyString = JSON.stringify(body);
+      requestBody = JSON.stringify(body);
     }
 
     const controller = new AbortController();
@@ -478,8 +480,9 @@ export class WhoopClient {
       method,
       headers,
       signal: controller.signal,
+      ...(body instanceof FormData ? { redirect: "error" } : {}),
     };
-    if (bodyString !== undefined) init.body = bodyString;
+    if (requestBody !== undefined) init.body = requestBody;
 
     let response: Response;
     let bodyText: string;
@@ -503,6 +506,7 @@ export class WhoopClient {
       // skew, a birthday/country profile edit). Force one refresh and retry.
       if (!retried && this.config.onUnauthorized) {
         this.config.onUnauthorized(token);
+        if (body instanceof FormData) throw new WhoopEndpointUnauthorizedError(path);
         return this.send<T>(method, path, query, body, true, attempt412, seen);
       }
       // A 401 that survives a fresh token is path-specific (WHOOP refuses some
@@ -510,7 +514,7 @@ export class WhoopClient {
       // from the refresh itself (WhoopAuthExpiredError in the token manager).
       throw new WhoopEndpointUnauthorizedError(path);
     }
-    if (response.status === 412 && method !== "GET" && attempt412 < RETRY_412_DELAYS_MS.length) {
+    if (response.status === 412 && method !== "GET" && !(body instanceof FormData) && attempt412 < RETRY_412_DELAYS_MS.length) {
       // "User's cycle is concurrently being updated": WHOOP is recomputing the
       // day (often right after another write). It succeeds on retry.
       await (this.config.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))))(RETRY_412_DELAYS_MS[attempt412]!);

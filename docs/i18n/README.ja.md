@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@thebriangao/totem"><img src="https://img.shields.io/npm/v/%40thebriangao%2Ftotem?style=flat-square&labelColor=141414&color=7A9CC6" alt="npm version"></a>
   <a href="https://github.com/thebriangao/totem/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/thebriangao/totem/ci.yml?branch=main&style=flat-square&labelColor=141414&label=tests" alt="tests"></a>
-  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-41%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="41 MCP tools"></a>
+  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-42%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="42 MCP tools"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2024-7A9CC6?style=flat-square&labelColor=141414" alt="Node 24 or newer">
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-7A9CC6?style=flat-square&labelColor=141414" alt="MIT license"></a>
 </p>
@@ -44,7 +44,7 @@ totem は WHOOP アカウントを AI アプリにつなぎます。昨夜の睡
 
 totem は小さなサーバーです。アプリとは [MCP](https://modelcontextprotocol.io) で話し、WHOOP とは WHOOP アプリと同じ方法で通信します。自分のパソコンか、自分が持つクラウドサーバーで動かします。
 
-- **41 のツール。** リカバリー、睡眠、ストレイン、ストレス、心拍数、トレンド、ワークアウト、Strength Trainer、ジャーナル、WHOOP Coach、体重、サイクル記録、Smart Alarm、プロフィールと設定。[すべて見る](../../TOOLS.md)。
+- **42 のツール。** リカバリー、睡眠、ストレイン、ストレス、心拍数、トレンド、ワークアウト、Strength Trainer、ジャーナル、WHOOP Coach、体重、サイクル記録、Smart Alarm、プロフィールと設定。[すべて見る](../../TOOLS.md)。
 - **「はい」と言うまで何も変わりません。** 書き込みをするツールは必ず先にプレビューを見せ、あなたの確認を待ちます。
 - **コンテキストを圧迫しません。** 標準の回答は約 1.5 KB なので、会話のための余裕が残ります。
 - **コマンド一つ。** `totem local` か `totem cloud` が WHOOP へのログインを済ませ、見つけた AI アプリに totem を追加します。
@@ -206,7 +206,7 @@ npx @thebriangao/totem auth --url https://your-server-address
 | `totem status` / `ping` / `logs` | サーバーとそのログインを確認 |
 | `totem deploy` | このバージョンをサーバーにデプロイ |
 | `totem update` | totem を更新（`--check`、`--auto on`） |
-| `totem tools` | 41 のツールを一覧表示 |
+| `totem tools` | 42 のツールを一覧表示 |
 
 `totem <command> --help` で各コマンドの説明を表示します。
 

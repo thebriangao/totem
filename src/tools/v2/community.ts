@@ -112,9 +112,8 @@ export function registerCommunity(server: McpServer, client: WhoopClient): void 
     {
       name: TOOL,
       description:
-        "Community and friends. Returns OTHER PEOPLE'S names and scores, read live (never cached). Views: communities (your teams and " +
-        "rank), leaderboard (a community's ranking plus your row, for a day or a 7/30-day average), following (people you follow and " +
-        "their shared scores), snapshot (one person's daily scores), comments (on a snapshot). No social writes.",
+        "OTHER PEOPLE'S names and scores, read live, never cached. communities: teams/rank. leaderboard: team ranking and your row, " +
+        "day or 7/30-day average. following: followed people/shared scores. snapshot: person's daily scores. comments: snapshot comments. No social writes.",
       input: communityInput,
       annotations: READ_ONLY,
     },

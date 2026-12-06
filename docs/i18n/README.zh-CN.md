@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@thebriangao/totem"><img src="https://img.shields.io/npm/v/%40thebriangao%2Ftotem?style=flat-square&labelColor=141414&color=7A9CC6" alt="npm version"></a>
   <a href="https://github.com/thebriangao/totem/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/thebriangao/totem/ci.yml?branch=main&style=flat-square&labelColor=141414&label=tests" alt="tests"></a>
-  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-41%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="41 MCP tools"></a>
+  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-42%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="42 MCP tools"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2024-7A9CC6?style=flat-square&labelColor=141414" alt="Node 24 or newer">
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-7A9CC6?style=flat-square&labelColor=141414" alt="MIT license"></a>
 </p>
@@ -44,7 +44,7 @@ totem 把你的 WHOOP 账号连接到你的 AI 应用。你可以问昨晚睡得
 
 它是一个小型服务器，用 [MCP](https://modelcontextprotocol.io) 和你的应用对话，并用和 WHOOP 应用相同的方式与 WHOOP 通信。你可以在自己的电脑上运行它，也可以放在你自己的云服务器上。
 
-- **41 个工具。** 恢复、睡眠、负荷、压力、心率、趋势、运动、Strength Trainer、日志、WHOOP Coach、体重、周期追踪、Smart Alarm、个人资料和设置。[查看全部](../../TOOLS.md)。
+- **42 个工具。** 恢复、睡眠、负荷、压力、心率、趋势、运动、Strength Trainer、日志、WHOOP Coach、体重、周期追踪、Smart Alarm、个人资料和设置。[查看全部](../../TOOLS.md)。
 - **没有你的同意，什么都不会改。** 每个会写入数据的工具都会先给出预览，等你确认后才执行。
 - **不占上下文。** 默认的一次回答约 1.5 KB，为对话留出空间。
 - **一条命令。** `totem local` 或 `totem cloud` 会帮你登录 WHOOP，并把 totem 添加到它找到的 AI 应用里。
@@ -206,7 +206,7 @@ npx @thebriangao/totem auth --url https://your-server-address
 | `totem status` / `ping` / `logs` | 检查服务器和它的登录 |
 | `totem deploy` | 把当前版本部署到你的服务器 |
 | `totem update` | 更新 totem（`--check`、`--auto on`） |
-| `totem tools` | 列出 41 个工具 |
+| `totem tools` | 列出 42 个工具 |
 
 `totem <command> --help` 会解释每个命令。
 

@@ -59,8 +59,8 @@ export function registerHealth(server: McpServer, client: WhoopClient): void {
   defineTool(server, {
     name: NAME,
     description:
-      "healthspan for a date: WHOOP Age, pace of aging, contributors. EXPERIMENTAL, untested (fields may be missing or misnamed): " +
-      "blood_pressure for a date; afib history (date: a day; cursor: next page); labs: biomarkers and tests (id: one of them).",
+      "healthspan by date: WHOOP Age, aging pace, contributors. EXPERIMENTAL, unverified fields: blood_pressure by date; " +
+      "afib history (date: day; cursor: next page); labs: biomarkers/tests (id: either).",
     input: {
       feature: z.enum(HEALTH_FEATURES),
       date: z.iso.date().optional(),

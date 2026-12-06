@@ -1,4 +1,4 @@
-// The v2 tool surface is a contract: 41 tools (24 read, 17 write), every one annotated,
+// The v2 tool surface is a contract: 42 tools (24 read, 18 write), every one annotated,
 // plus 5 catalog resources. Changing it should be a deliberate edit to this file.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -15,7 +15,7 @@ const READ = [
   "whoop_health", "whoop_preferences", "whoop_profile", "whoop_recovery", "whoop_sleep", "whoop_smart_alarm", "whoop_strain",
   "whoop_stress", "whoop_trend", "whoop_weekly_plan", "whoop_weight", "whoop_workouts",
 ];
-const WRITE_ADDITIVE = ["whoop_activity_log", "whoop_lift_log"];
+const WRITE_ADDITIVE = ["whoop_activity_log", "whoop_lift_log", "whoop_labs_upload"];
 const WRITE_DESTRUCTIVE = [
   "whoop_activity_delete", "whoop_activity_edit", "whoop_coach_ask", "whoop_cycle_log", "whoop_hr_zones_set",
   "whoop_journal_log", "whoop_lift_exercise_set", "whoop_lift_template", "whoop_memory_set", "whoop_preferences_set",
@@ -43,11 +43,11 @@ async function connect() {
 }
 
 describe("v2 tool registry", () => {
-  it("registers exactly the 41 tools, 24 read and 17 write", async () => {
+  it("registers exactly the 42 tools, 24 read and 18 write", async () => {
     const { tools } = await (await connect()).listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([...READ, ...WRITE_ADDITIVE, ...WRITE_DESTRUCTIVE].sort());
     expect(READ_TOOLS).toHaveLength(24);
-    expect(WRITE_TOOLS).toHaveLength(17);
+    expect(WRITE_TOOLS).toHaveLength(18);
   });
 
   it("annotates every tool so clients can group and gate reads, additive writes and destructive writes", async () => {
@@ -202,14 +202,14 @@ describe("v2 tool registry", () => {
   it("states the same tool count wherever a person reads it", async () => {
     for (const file of ["package.json", "server.json"]) {
       const text = readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
-      expect(text, file).toMatch(/\b41 tools\b|\(41 total\)/);
+      expect(text, file).toMatch(/\b42 tools\b|\(42 total\)/);
       expect(text, file).not.toMatch(/\b55 tools\b|\(55 total\)/);
     }
     // The CLI doesn't carry a number or a list of its own: `totem tools` reads
     // the registry, so what it prints is what the server registers.
     const { text } = await render(SCREENS.find((s) => s.name === "tools")!);
-    expect(text).toMatch(/\b41 tools: 24 read your WHOOP data and 17 change it\b/);
+    expect(text).toMatch(/\b42 tools: 24 read your WHOOP data and 18 change it\b/);
     for (const name of [...READ, ...WRITE_ADDITIVE, ...WRITE_DESTRUCTIVE]) expect(text, name).toMatch(new RegExp(`\\b${name}\\b`));
-    expect(text.match(/\bwhoop_\w+/g)).toHaveLength(41);
+    expect(text.match(/\bwhoop_\w+/g)).toHaveLength(42);
   });
 });

@@ -33,6 +33,7 @@ import { renderConnectPage, setConnectSecurityHeaders } from "./whoop/connect_pa
 import { timezoneSettled } from "./whoop/init_timezone.js";
 import { BUILD_ID } from "./build_info.js";
 import { isObject } from "./lib/walk.js";
+import { MCP_JSON_BODY_LIMIT } from "./lib/labs_upload.js";
 import { mountAdminTokens, type AdminTokensOptions } from "./server-admin.js";
 import { VERSION } from "./version.js";
 import { FAVICON_PATH, TOTEM_LOGO_SVG, serverIdentity } from "./lib/brand.js";
@@ -410,7 +411,7 @@ export async function startHttpServer(client: WhoopClient, opts: HttpServerOptio
 
   // GET /mcp is the long-lived server→client event stream; tracked so shutdown can end it.
   const eventStreams = new Set<Response>();
-  app.post("/mcp", bearer, express.json(), (req, res) => void mcpHandler(req, res));
+  app.post("/mcp", bearer, express.json({ limit: MCP_JSON_BODY_LIMIT }), (req, res) => void mcpHandler(req, res));
   app.get("/mcp", bearer, (req, res) => {
     eventStreams.add(res);
     res.on("close", () => eventStreams.delete(res));

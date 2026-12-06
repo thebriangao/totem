@@ -24,6 +24,7 @@ import { getInstallationId, versionStaleWarning } from "./whoop/device.js";
 import { BUILD_ID } from "./build_info.js";
 import { VERSION } from "./version.js";
 import { serverIdentity } from "./lib/brand.js";
+import { MCP_JSON_BODY_LIMIT } from "./lib/labs_upload.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ENV_PATH = resolve(__dirname, "../.env");
@@ -177,7 +178,7 @@ async function main(): Promise<void> {
   for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.once(signal, () => process.exit(0));
   const server = new McpServer(serverIdentity(VERSION));
   registerTools(server, whoop);
-  await server.connect(new StdioServerTransport());
+  await server.connect(new StdioServerTransport(process.stdin, process.stdout, { maxBufferSize: MCP_JSON_BODY_LIMIT }));
 }
 
 main().catch((err) => {

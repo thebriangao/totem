@@ -54,10 +54,9 @@ export function registerActivityEdit(server: McpServer, client: WhoopClient): vo
   defineTool(server, {
     name: "whoop_activity_edit",
     description:
-      "Change an activity's start/end or type (CARDIO↔RECOVERY, nap→main sleep), or a sleep/nap window, by activity_id or sleep_date " +
-      "(that day's main sleep). Omitted bounds keep their value. An overlapping sleep window needs delete_overlapping = exactly the " +
-      "ids the preview lists (WHOOP DELETES them). merge keeps the earliest over the joint window and DELETES the rest. Previews " +
-      "unless confirm:true.",
+      "Edit activity start/end/type (CARDIO↔RECOVERY, nap→main sleep) or sleep/nap bounds via activity_id or sleep_date (main sleep). " +
+      "Omitted bounds stay. Overlapping sleep needs delete_overlapping = exactly the preview's ids; WHOOP DELETES them. " +
+      "merge keeps the earliest over the joint window and DELETES the rest. Previews unless confirm:true.",
     input: {
       activity_id: z.string().min(1).optional(),
       sleep_date: z.iso.date().optional(),

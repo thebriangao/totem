@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@thebriangao/totem"><img src="https://img.shields.io/npm/v/%40thebriangao%2Ftotem?style=flat-square&labelColor=141414&color=7A9CC6" alt="npm version"></a>
   <a href="https://github.com/thebriangao/totem/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/thebriangao/totem/ci.yml?branch=main&style=flat-square&labelColor=141414&label=tests" alt="tests"></a>
-  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-41%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="41 MCP tools"></a>
+  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-42%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="42 MCP tools"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2024-7A9CC6?style=flat-square&labelColor=141414" alt="Node 24 or newer">
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-7A9CC6?style=flat-square&labelColor=141414" alt="MIT license"></a>
 </p>
@@ -44,7 +44,7 @@ totem은 WHOOP 계정을 AI 앱에 연결합니다. 어젯밤 수면, 회복이 
 
 totem은 작은 서버입니다. 앱과는 [MCP](https://modelcontextprotocol.io)로 대화하고, WHOOP과는 WHOOP 앱과 같은 방식으로 통신합니다. 내 컴퓨터나 내가 가진 클라우드 서버에서 실행합니다.
 
-- **41개 도구.** 회복, 수면, 스트레인, 스트레스, 심박수, 트렌드, 운동, Strength Trainer, 저널, WHOOP Coach, 체중, 생리 주기 기록, Smart Alarm, 프로필과 설정. [전체 보기](../../TOOLS.md).
+- **42개 도구.** 회복, 수면, 스트레인, 스트레스, 심박수, 트렌드, 운동, Strength Trainer, 저널, WHOOP Coach, 체중, 생리 주기 기록, Smart Alarm, 프로필과 설정. [전체 보기](../../TOOLS.md).
 - **허락 없이는 아무것도 바뀌지 않습니다.** 데이터를 쓰는 도구는 항상 미리보기를 먼저 보여 주고 확인을 기다립니다.
 - **컨텍스트를 아낍니다.** 기본 응답은 약 1.5 KB라서 대화에 쓸 공간이 넉넉히 남습니다.
 - **명령 하나.** `totem local` 또는 `totem cloud`가 WHOOP 로그인을 처리하고, 찾은 AI 앱에 totem을 추가합니다.
@@ -206,7 +206,7 @@ npx @thebriangao/totem auth --url https://your-server-address
 | `totem status` / `ping` / `logs` | 서버와 로그인 상태를 확인합니다 |
 | `totem deploy` | 이 버전을 서버에 배포합니다 |
 | `totem update` | totem을 업데이트합니다(`--check`, `--auto on`) |
-| `totem tools` | 41개 도구를 나열합니다 |
+| `totem tools` | 42개 도구를 나열합니다 |
 
 `totem <command> --help`로 각 명령의 설명을 볼 수 있습니다.
 

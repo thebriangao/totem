@@ -61,9 +61,8 @@ export function registerWorkouts(server: McpServer, client: WhoopClient): void {
   defineTool(server, {
     name: "whoop_workouts",
     description:
-      "Activities. List: one cycle day (date) or start_date–end_date (≤31 days; default the last 7), pending and " +
-      "unscored included, as rows of id, type, sport, start, minutes, status and CARDIO strain. With activity_id: strain, calories, HR, " +
-      "zones, distance and MSK summary. Sleeps and naps: whoop_sleep.",
+      "Activities for date (cycle day) or start_date–end_date (≤31 days; default last 7). Includes pending/unscored. " +
+      "Rows: id, type, sport, start, minutes, status, CARDIO strain. activity_id: strain, calories, HR, zones, distance, MSK. Sleeps/naps: whoop_sleep.",
     input: {
       date: z.iso.date().optional(),
       start_date: z.iso.date().optional(),

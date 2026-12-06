@@ -1,0 +1,6 @@
+{
+  "navigation": {
+    "screen": "ADVANCED_LABS_EDIT_BIOMARKERS",
+    "parameters": { "test_id": "synthetic-id" }
+  }
+}
