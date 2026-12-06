@@ -11,6 +11,7 @@ import {
   type DraftDay,
   type StoredInput,
 } from "../lib/journal_behaviors.js";
+import { isoInstant } from "../lib/dates.js";
 import { parseNumber } from "../whoop/bff.js";
 import { asArray, asString, isObject } from "../lib/walk.js";
 
@@ -28,7 +29,7 @@ export function answeredRow(spec: BehaviorSpec, input: StoredInput): AnsweredRow
     value,
     label: value !== null && step ? input.magnitude_input_label ?? spec.magnitude!.choices.find((c) => c.value === value)?.label ?? null : null,
     unit: value !== null ? spec.magnitude?.units ?? null : null,
-    time: input.time_input_value === null ? null : new Date(input.time_input_value * 1000).toISOString(),
+    time: isoInstant(input.time_input_value),
     src: input.source === "AI" ? "AI" : null,
     ever_ai: input.ever_ai_sourced === true && input.source !== "AI" ? true : null,
     custom: spec.custom ? true : null,

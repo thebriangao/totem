@@ -76,18 +76,42 @@ describe("whoop_journal_log: partial (default)", () => {
     expect(whoop.get).toHaveBeenCalledWith(DRAFT(D), {}, { fresh: true });
   });
 
+  it.each([
+    ["2026-11-20T02:00:00.1239-08:00", 1795168800123],
+    [1795168800.1239, 1795168800123],
+    [1.001, 1001],
+  ] as const)("writes %s in milliseconds and verifies a fresh draft", async (time, ms) => {
+    const after = draft({ 1: { answered_yes: true, time_input_value: ms } });
+    const whoop = whoopFor({ [D]: [draft({}), after] });
+    const { result, out } = await call(whoop, { date: D, behaviors: [{ id: 1, time }] });
+    expect(whoop.put).toHaveBeenCalledWith(PARTIAL, {
+      tracker_inputs: { [D]: { tracker_input_eggs: [{ behavior_tracker_id: 1, answered_yes: true, time_input_value: ms }] } },
+    });
+    expect(result.isError).toBeFalsy();
+    expect(out.verified).toBe(true);
+    expect(Date.parse(out.rows[0].time)).toBe(ms);
+  });
+
+  it("reports a mismatch when WHOOP returns a seconds-sized value for the requested time", async () => {
+    const whoop = whoopFor({ [D]: [draft({}), draft({ 1: { answered_yes: true, time_input_value: 1795168800 } })] });
+    const { out } = await call(whoop, { date: D, behaviors: [{ id: 1, time: 1795168800 }] });
+    expect(out).toMatchObject({
+      verified: false, mismatches: [{ field: "time", expected: 1795168800000, actual: 1795168800 }],
+    });
+  });
+
   it("carries the stored magnitude and time of a yes row (WHOOP replaces rows whole)", async () => {
-    const stored = { answered_yes: true, magnitude_input_value: 2, magnitude_input_label: "2", time_input_value: 1795237200 };
+    const stored = { answered_yes: true, magnitude_input_value: 2, magnitude_input_label: "2", time_input_value: 1795237200000 };
     const whoop = whoopFor({ [D]: [draft({ 1: stored }), draft({ 1: stored })] });
     const { out } = await call(whoop, { date: D, behaviors: [{ id: 1 }] });
     expect(whoop.put.mock.calls[0]![1]).toEqual({
-      tracker_inputs: { [D]: { tracker_input_eggs: [{ behavior_tracker_id: 1, answered_yes: true, magnitude_input_value: 2, magnitude_input_label: "2", time_input_value: 1795237200 }] } },
+      tracker_inputs: { [D]: { tracker_input_eggs: [{ behavior_tracker_id: 1, answered_yes: true, magnitude_input_value: 2, magnitude_input_label: "2", time_input_value: 1795237200000 }] } },
     });
     expect(out.rows[0].carried).toEqual(["magnitude", "time"]);
   });
 
   it("drops a stored time when time:null is passed", async () => {
-    const stored = { answered_yes: true, magnitude_input_value: 3, magnitude_input_label: "3", time_input_value: 1795237200 };
+    const stored = { answered_yes: true, magnitude_input_value: 3, magnitude_input_label: "3", time_input_value: 1795237200000 };
     const whoop = whoopFor({ [D]: [draft({ 2: stored }), draft({ 2: { answered_yes: true, magnitude_input_value: 4 } })] });
     const { out } = await call(whoop, { date: D, behaviors: [{ id: 2, magnitude: 4, time: null }] });
     expect(whoop.put.mock.calls[0]![1]).toEqual({
@@ -163,7 +187,7 @@ describe("whoop_journal_log: partial (default)", () => {
   });
 
   it("reports verified:false when a cleared magnitude or time is still stored", async () => {
-    const stored = { answered_yes: true, magnitude_input_value: 3, magnitude_input_label: "3", time_input_value: 1795237200 };
+    const stored = { answered_yes: true, magnitude_input_value: 3, magnitude_input_label: "3", time_input_value: 1795237200000 };
     const whoop = whoopFor({ [D]: [draft({ 2: stored }), draft({ 2: stored })] });
     const { out } = await call(whoop, { date: D, behaviors: [{ id: 2, magnitude: null, time: null }] });
     expect(whoop.put.mock.calls[0]![1]).toEqual({ tracker_inputs: { [D]: { tracker_input_eggs: [{ behavior_tracker_id: 2, answered_yes: true }] } } });
@@ -208,19 +232,27 @@ describe("whoop_journal_log: partial (default)", () => {
 
 describe("whoop_journal_log: full PUT (notes, replace_day)", () => {
   it("writes notes with the full PUT, re-sending every other answer", async () => {
-    const before = draft({ 2: { answered_yes: true, magnitude_input_value: 2, magnitude_input_label: null }, 79: { answered_yes: false } }, "old");
-    const after = draft({ 2: { answered_yes: true, magnitude_input_value: 2 }, 79: { answered_yes: false }, 177: { answered_yes: true, magnitude_input_value: 1 } }, "new");
+    const before = draft({ 2: { answered_yes: true, magnitude_input_value: 2, magnitude_input_label: null, time_input_value: 1795168800125 }, 79: { answered_yes: false } }, "old");
+    const after = draft({ 2: { answered_yes: true, magnitude_input_value: 2, time_input_value: 1795168800125 }, 79: { answered_yes: false }, 177: { answered_yes: true, magnitude_input_value: 1 } }, "new");
     const whoop = whoopFor({ [D]: [before, after] });
     const { out } = await call(whoop, { date: D, notes: "new", behaviors: [{ name: "Headache", magnitude: 1 }] });
     expect(whoop.put).toHaveBeenCalledWith(FULL(D), {
       tracker_inputs: [
-        { behavior_tracker_id: 2, answered_yes: true, magnitude_input_value: 2, magnitude_input_label: "2" },
+        { behavior_tracker_id: 2, answered_yes: true, magnitude_input_value: 2, magnitude_input_label: "2", time_input_value: 1795168800125 },
         { behavior_tracker_id: 79, answered_yes: false },
         { behavior_tracker_id: 177, answered_yes: true, magnitude_input_value: 1, magnitude_input_label: "Moderate" },
       ],
       notes: "new",
     });
     expect(out).toMatchObject({ method: "full", verified: true, notes: { before: "old", after: "new" } });
+  });
+
+  it("reports a changed millisecond time on an answer carried by a notes-only write", async () => {
+    const before = draft({ 2: { answered_yes: true, time_input_value: 1795168800125 } });
+    const after = draft({ 2: { answered_yes: true, time_input_value: 1795168800 } }, "new");
+    const { out } = await call(whoopFor({ [D]: [before, after] }), { date: D, notes: "new" });
+    expect(out.verified).toBe(false);
+    expect(out.mismatches).toEqual([{ date: D, id: 2, field: "time", expected: 1795168800125, actual: 1795168800 }]);
   });
 
   it("replace_day keeps the current notes and drops unlisted answers", async () => {
@@ -308,6 +340,9 @@ describe("whoop_journal_log: validation (nothing is sent)", () => {
     ["step value not a choice", { date: D, behaviors: [{ id: 177, magnitude: 7 }] }, /0=Slight, 1=Moderate, 2=Intense/],
     ["time on a behaviour without a time question", { date: D, behaviors: [{ id: 177, time: "2026-11-20T10:00:00.000Z" }] }, /doesn't ask for a time/],
     ["future time", { date: D, behaviors: [{ id: 1, time: "2099-01-01T10:00:00.000Z" }] }, /future/],
+    ["milliseconds passed as epoch seconds", { date: D, behaviors: [{ id: 1, time: 1795168800000 }] }, /epoch seconds/],
+    ["nonexistent calendar day", { date: D, behaviors: [{ id: 1, time: "2026-02-30T14:00Z" }] }, /with an offset/],
+    ["offset crossing UTC year zero", { date: D, behaviors: [{ id: 1, time: "0000-01-01T00:00:00+01:00" }] }, /with an offset/],
     // No offset would be read in the server's zone (UTC on a hosted totem), hours off the member's clock.
     ["time without an offset", { date: D, behaviors: [{ id: 1, time: "2026-11-20T10:00:00" }] }, /with an offset/],
     ["magnitude with answered_yes false", { date: D, behaviors: [{ id: 2, answered_yes: false, magnitude: 2 }] }, /only goes with answered_yes:true/],
@@ -326,9 +361,11 @@ describe("whoop_journal_log: validation (nothing is sent)", () => {
 
   it("accepts a time with Z, ±HH:MM or WHOOP's ±HHMM offset, and epoch seconds", async () => {
     for (const time of ["2026-11-20T10:00:00.000Z", "2026-11-20T02:00:00-08:00", "2026-11-20T10:00:00+0000", 1795168800]) {
-      const whoop = whoopFor({ [D]: [draft({})] });
+      const whoop = whoopFor({ [D]: [draft({ 1: { answered_yes: true, time_input_value: 1795165200000 } })] });
       const { out } = await call(whoop, { date: D, behaviors: [{ id: 1, time }], confirm: false });
-      expect(Date.parse(out.will_execute.body_summary.changes[0].time)).toBe(Date.parse("2026-11-20T10:00:00Z"));
+      expect(out.will_execute.body_summary.changes[0]).toMatchObject({
+        before: [true, "2026-11-20T09:00:00.000Z"], time: "2026-11-20T10:00:00.000Z",
+      });
     }
   });
 

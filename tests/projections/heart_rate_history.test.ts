@@ -55,6 +55,17 @@ describe("heart-rate series", () => {
     expect(latestHr(hrPoints(raw))).toEqual({ bpm: hrPoints(raw)[52]!.bpm, at: "2026-11-22T00:29:28.000Z" });
   });
 
+  it("skips samples whose reported second falls outside the timestamp schema", () => {
+    const points = hrPoints({ values: [
+      { time: START, data: 70 },
+      { time: Date.parse("9999-12-31T23:59:59.999Z"), data: 71 },
+      { time: 1e15, data: 72 },
+      { time: 1e20, data: 73 },
+    ] });
+    expect(latestHr(points)).toEqual({ bpm: 70, at: "2026-11-21T23:30:00.000Z" });
+    expect(HrWindowOut.parse(hrWindow(points, START, END, 60)).n).toBe(1);
+  });
+
   it("picks the finest step WHOOP accepts that keeps a window near 300 readings", () => {
     expect(hrStepFor(10 * 60_000)).toBe(6);
     expect(hrStepFor(30 * 60_000)).toBe(6);

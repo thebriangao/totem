@@ -6,8 +6,11 @@
 // own timestamp, `step` seconds apart (give or take a few milliseconds of clock
 // drift) inside a stretch of wear. Other projects report zero-valued samples as
 // gap markers, so a 0 is never a reading.
+import { isIsoEpochMs } from "../../lib/dates.js";
+
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const rec = (v: unknown): Record<string, unknown> => (v !== null && typeof v === "object" ? (v as Record<string, unknown>) : {});
+const nearestSecondMs = (ms: number): number => Math.round(ms / 1000) * 1000;
 
 export interface HrPoint {
   /** Epoch milliseconds. */
@@ -20,7 +23,7 @@ export function hrPoints(raw: unknown): HrPoint[] {
   const out: HrPoint[] = [];
   for (const v of arr(rec(raw).values)) {
     const { time, data } = rec(v);
-    if (typeof time !== "number" || !Number.isFinite(time)) continue;
+    if (typeof time !== "number" || !isIsoEpochMs(time) || !isIsoEpochMs(nearestSecondMs(time))) continue;
     if (typeof data !== "number" || !Number.isFinite(data) || data <= 0) continue;
     out.push({ t: time, bpm: Math.round(data) });
   }
@@ -41,7 +44,7 @@ export interface HrWindow {
   runs: Array<{ start: string; bpm: number[] }>;
 }
 
-const toSecondIso = (ms: number): string => new Date(Math.round(ms / 1000) * 1000).toISOString();
+const toSecondIso = (ms: number): string => new Date(nearestSecondMs(ms)).toISOString();
 
 /** Readings → evenly spaced runs, split wherever the strap left a hole. */
 export function hrWindow(points: HrPoint[], startMs: number, endMs: number, stepS: number): HrWindow {

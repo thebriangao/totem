@@ -103,6 +103,17 @@ describe("zonedParts + isoDay (input-side, user-TZ 'today')", () => {
 });
 
 describe("toLocalIso", () => {
+  it.each([
+    ["0099-10-31T12:34:00.123Z", "UTC"],
+    ["0099-10-31T12:34:00.123Z", "+0300"],
+    ["0000-01-01T00:00:00.123Z", "America/Los_Angeles"],
+    ["0000-01-01T00:00:00.123Z", "-0800"],
+    ["9999-12-31T23:59:00.123Z", "Pacific/Auckland"],
+    ["9999-12-31T23:59:00.123Z", "+1200"],
+  ])("keeps the UTC timestamp %s when %s cannot format its four-digit year", (instant, tz) => {
+    expect(toLocalIso(instant, tz)).toBe(instant);
+  });
+
   it("converts UTC to America/Los_Angeles in PDT", () => {
     // May 25 2026 22:30 UTC = May 25 2026 15:30 PDT
     expect(toLocalIso("2026-05-25T22:30:00Z", "America/Los_Angeles"))

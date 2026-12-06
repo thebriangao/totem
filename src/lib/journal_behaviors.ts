@@ -6,7 +6,7 @@
 // behaviours) is the fallback, and it can't know custom behaviours.
 import type { WhoopClient } from "../whoop/client.js";
 import { BEHAVIORS, BEHAVIORS_BY_ID, type BehaviorMagnitudeSpec } from "../data/behaviors.js";
-import { assertNotFuture } from "./dates.js";
+import { assertNotFuture, parseOffsetInstantMs } from "./dates.js";
 import { asArray, asBool, asNumber, asString, isObject } from "./walk.js";
 
 export const MENSTRUATION_ID = 43;
@@ -37,6 +37,7 @@ export interface StoredInput {
   answered_yes: boolean | null;
   magnitude_input_value: number | null;
   magnitude_input_label: string | null;
+  /** Epoch milliseconds on both the draft and PUT endpoints. */
   time_input_value: number | null;
   source: string | null;
   ever_ai_sourced: boolean | null;
@@ -331,17 +332,13 @@ export interface RowRequest {
   time?: string | number | null | undefined;
 }
 
-/** ISO datetime or epoch seconds → epoch seconds. */
-export function toEpochSeconds(value: string | number): number | null {
-  if (typeof value === "number") {
-    if (!Number.isFinite(value) || value > 1e11 || value < 0) return null; // ms or garbage
-    return Math.round(value);
-  }
-  // The offset is required: without one, Date.parse reads the time in this
-  // host's zone (UTC on a hosted totem), hours off the member's clock.
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/.test(value)) return null;
-  const ms = Date.parse(value);
-  return Number.isNaN(ms) ? null : Math.round(ms / 1000);
+/** Convert the tool's offset ISO timestamp or epoch seconds to WHOOP's epoch milliseconds. */
+function journalTimeMs(value: string | number): number | null {
+  if (typeof value === "string") return parseOffsetInstantMs(value);
+  if (!Number.isFinite(value) || value < 0 || value > 1e11) return null;
+  // Match ISO's millisecond truncation even when 1.001 * 1000 falls just below 1001.
+  const nearestMs = Math.round(value * 1000);
+  return nearestMs / 1000 > value ? nearestMs - 1 : nearestMs;
 }
 
 export function describeChoices(spec: BehaviorMagnitudeSpec): string {
@@ -399,14 +396,14 @@ export function buildRow(
 
   if (wantsTime) {
     if (!spec.time_label) return { error: `${name} doesn't ask for a time.` };
-    const secs = toEpochSeconds(req.time!);
-    if (secs === null) return { error: `${name}: time must be an ISO datetime with an offset, or epoch seconds.` };
+    const ms = journalTimeMs(req.time!);
+    if (ms === null) return { error: `${name}: time must be an ISO datetime with an offset, or epoch seconds.` };
     try {
-      assertNotFuture(new Date(secs * 1000).toISOString(), `${name} time`, now);
+      assertNotFuture(new Date(ms).toISOString(), `${name} time`, now);
     } catch (e) {
       return { error: (e as Error).message };
     }
-    row.time_input_value = secs;
+    row.time_input_value = ms;
   } else if (req.time === undefined && keep && existing!.time_input_value !== null && spec.time_label) {
     row.time_input_value = existing!.time_input_value;
     carried.push("time");

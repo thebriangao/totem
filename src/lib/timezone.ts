@@ -174,6 +174,7 @@ export function toLocalIso(utcIso: string, tz: string = getTimezone()): string {
     const shifted = new Date(date.getTime() + offsetMin * 60 * 1000);
     const pad = (n: number, w = 2): string => String(n).padStart(w, "0");
     const Y = shifted.getUTCFullYear();
+    if (Y < 1000 || Y > 9999) return utcIso;
     const M = pad(shifted.getUTCMonth() + 1);
     const D = pad(shifted.getUTCDate());
     const h = pad(shifted.getUTCHours());
@@ -201,6 +202,7 @@ export function toLocalIso(utcIso: string, tz: string = getTimezone()): string {
     parts.find((p) => p.type === type)?.value ?? "";
 
   const Y = get("year");
+  if (Y.length !== 4) return utcIso;
   const M = get("month");
   const D = get("day");
   // Intl.DateTimeFormat with hour12:false sometimes returns "24" for midnight
