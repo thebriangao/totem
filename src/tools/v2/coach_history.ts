@@ -120,9 +120,8 @@ export function registerCoachHistory(server: McpServer, client: WhoopClient): vo
     {
       name: TOOL,
       description:
-        "Read WHOOP Coach history. list: conversations (fingerprint, title, agent, day), newest first. transcript: a listed thread's " +
-        "turns, with the actions the coach took. outlook: a day's Daily Outlook or Day in Review, only if it already exists " +
-        "(whoop_coach_ask generates one). To reply, pass a fingerprint to whoop_coach_ask as thread.",
+        "WHOOP Coach history. list: newest conversations (fingerprint, title, agent, day). transcript: thread turns and coach actions. " +
+        "outlook: existing Daily Outlook/Day in Review for a day. whoop_coach_ask generates reports or replies via thread=fingerprint.",
       input: coachHistoryInput,
       annotations: READ_ONLY,
     },

@@ -114,9 +114,8 @@ export function registerLiftLog(server: McpServer, client: WhoopClient): void {
   defineTool(server, {
     name: TOOL,
     description:
-      "Log a finished strength workout as a new Strength Trainer activity, or attach the sets to an existing activity " +
-      "(attach_to_activity_id; permanent, WHOOP has no unlink). Weights need unit. Refused: a window overlapping another activity, and " +
-      "weighted sets with 0 reps (WHOOP would award a permanent PR). Previews unless confirm:true.",
+      "Log finished Strength Trainer sets as a new activity or attach_to_activity_id (permanent; no unlink). Weights need unit. " +
+      "Refuses overlapping activities and weighted 0-rep sets (WHOOP awards a permanent PR). Previews unless confirm:true.",
     input: {
       exercises: z.array(ExerciseIn).min(1).max(30),
       unit: z.enum(["kg", "lb"]).optional(),

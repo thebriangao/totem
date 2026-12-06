@@ -1,6 +1,6 @@
-# The 41 tools
+# The 42 tools
 
-What totem gives an AI app: 24 tools that read your WHOOP data and 17 that change it.
+What totem gives an AI app: 24 tools that read your WHOOP data and 18 that change it.
 This page is written from the tool registry (`npx tsx scripts/tools-md.ts`), so it says exactly what an app sees.
 
 - **Changes need a yes.** A tool that writes returns a preview of what it would send, and does nothing until it is called again with `confirm: true`. Your app shows you the preview first.
@@ -31,7 +31,7 @@ No inputs.
 
 ### `whoop_day`
 
-One cycle day (default today): scores, main sleep, strain, calories, steps, activities and, today, the live state. sleep_plan is today only. hr: heart rate every 10 min, or a window via hr_from/hr_to (1-min steps up to 5 h, 6 s up to 30 min). end_date: a table of daily recovery, HRV, RHR, sleep, strain, calories and HR instead. Scores are null while calibrating. Never reuse the cycle id: sleep edits change it.
+Cycle day (default today): scores, main sleep, strain, calories, steps, activities; live state and sleep_plan today only. hr: 10-min heart rate, or hr_from/hr_to window (1-min steps ≤5 h, 6 s ≤30 min). end_date instead returns daily recovery, HRV, RHR, sleep, strain, calories and HR rows. Calibrating scores are null. Never reuse cycle ids: sleep edits change them.
 
 | Input | Type | Notes |
 |---|---|---|
@@ -108,7 +108,7 @@ Workouts, naps and sleeps: read them, log new ones, fix or remove them.
 
 ### `whoop_workouts`
 
-Activities. List: one cycle day (date) or start_date–end_date (≤31 days; default the last 7), pending and unscored included, as rows of id, type, sport, start, minutes, status and CARDIO strain. With activity_id: strain, calories, HR, zones, distance and MSK summary. Sleeps and naps: whoop_sleep.
+Activities for date (cycle day) or start_date–end_date (≤31 days; default last 7). Includes pending/unscored. Rows: id, type, sport, start, minutes, status, CARDIO strain. activity_id: strain, calories, HR, zones, distance, MSK. Sleeps/naps: whoop_sleep.
 
 | Input | Type | Notes |
 |---|---|---|
@@ -138,7 +138,7 @@ Add `confirm: true` to make the change.
 
 ### `whoop_activity_edit` (changes data)
 
-Change an activity's start/end or type (CARDIO↔RECOVERY, nap→main sleep), or a sleep/nap window, by activity_id or sleep_date (that day's main sleep). Omitted bounds keep their value. An overlapping sleep window needs delete_overlapping = exactly the ids the preview lists (WHOOP DELETES them). merge keeps the earliest over the joint window and DELETES the rest. Previews unless confirm:true.
+Edit activity start/end/type (CARDIO↔RECOVERY, nap→main sleep) or sleep/nap bounds via activity_id or sleep_date (main sleep). Omitted bounds stay. Overlapping sleep needs delete_overlapping = exactly the preview's ids; WHOOP DELETES them. merge keeps the earliest over the joint window and DELETES the rest. Previews unless confirm:true.
 
 | Input | Type | Notes |
 |---|---|---|
@@ -203,7 +203,7 @@ Strength Trainer library. No arguments: your templates as [template_key, name] a
 
 ### `whoop_lift_log` (changes data)
 
-Log a finished strength workout as a new Strength Trainer activity, or attach the sets to an existing activity (attach_to_activity_id; permanent, WHOOP has no unlink). Weights need unit. Refused: a window overlapping another activity, and weighted sets with 0 reps (WHOOP would award a permanent PR). Previews unless confirm:true.
+Log finished Strength Trainer sets as a new activity or attach_to_activity_id (permanent; no unlink). Weights need unit. Refuses overlapping activities and weighted 0-rep sets (WHOOP awards a permanent PR). Previews unless confirm:true.
 
 | Input | Type | Notes |
 |---|---|---|
@@ -219,7 +219,7 @@ Add `confirm: true` to make the change.
 
 ### `whoop_lift_template` (changes data)
 
-Manage your Strength Trainer templates. create: name and exercises. edit: template_key with a new name and/or exercises (the whole list is replaced). copy: copy_from (your template_key or a WHOOP prebuilt_id) into a new template. delete: template_key. Weights need unit. Keys: whoop_lift_library. Previews unless confirm:true.
+Strength Trainer templates. create: name, exercises. edit: template_key, name and/or exercises (replaces the full list). copy: copy_from template_key or WHOOP prebuilt_id. delete: template_key. Keys: whoop_lift_library. Weights need unit. Previews unless confirm:true.
 
 | Input | Type | Notes |
 |---|---|---|
@@ -286,7 +286,7 @@ Ask WHOOP's own Coach, read past conversations and the outlook, manage what it r
 
 ### `whoop_coach_ask` (changes data)
 
-Ask WHOOP Coach (AI) and wait for the reply (up to ~50 s). One thread per agent per day; thread continues one from whoop_coach_history. Agents daily_outlook and day_in_review generate or open the current cycle's report and take no message. The coach can really create, edit and delete activities when asked (listed in actions); a saved memory shows only in the reply text. Previews unless confirm:true.
+Ask WHOOP Coach; waits up to ~50 s. One thread per agent/day; thread continues whoop_coach_history. daily_outlook/day_in_review open or generate this cycle's report without a message. The coach can create/edit/delete activities (see actions); a saved memory shows only in the reply text. Previews unless confirm:true.
 
 | Input | Type | Notes |
 |---|---|---|
@@ -301,7 +301,7 @@ Add `confirm: true` to make the change.
 
 ### `whoop_coach_history`
 
-Read WHOOP Coach history. list: conversations (fingerprint, title, agent, day), newest first. transcript: a listed thread's turns, with the actions the coach took. outlook: a day's Daily Outlook or Day in Review, only if it already exists (whoop_coach_ask generates one). To reply, pass a fingerprint to whoop_coach_ask as thread.
+WHOOP Coach history. list: newest conversations (fingerprint, title, agent, day). transcript: thread turns and coach actions. outlook: existing Daily Outlook/Day in Review for a day. whoop_coach_ask generates reports or replies via thread=fingerprint.
 
 | Input | Type | Notes |
 |---|---|---|
@@ -348,7 +348,7 @@ Weight and body-composition readings, newest first, in kg (display_unit is the a
 
 ### `whoop_weight_log` (changes data)
 
-Add, edit or delete a weight or body-composition reading. weight and lean_mass need unit. add ALWAYS creates a new reading, even on a day that has one; to replace, edit by reading_id (from whoop_weight). The latest reading becomes the profile weight, and deleting a reading never reverts it. No future times. Previews unless confirm:true.
+Add/edit/delete weight or body composition. weight/lean_mass need unit. add ALWAYS creates another reading, even on the same day. Replace via edit + reading_id from whoop_weight. Latest reading sets profile weight; deletion never reverts it. No future times. Previews unless confirm:true.
 
 | Input | Type | Notes |
 |---|---|---|
@@ -438,9 +438,19 @@ Add `confirm: true` to make the change.
 
 WHOOP's paid health features. Healthspan is checked on a real account. Blood pressure, AFib history and Advanced Labs are experimental: built without an account that has them, so untested.
 
+For `whoop_labs_upload`, set the reverse proxy body limit on `/mcp` to at least 27 MiB to support 10 MiB reports, including clients that escape forward slashes in base64 JSON.
+
+`whoop_labs_upload` uploads one external bloodwork PDF, PNG, or JPEG, up to 10 MiB. Complete Advanced Labs eligibility and consent in the WHOOP app first. The tool does not submit legal consent or bypass MFA.
+
+Provide `filename`, canonical `data_base64`, `test_name`, and `test_date_time` with an explicit UTC offset. The collection time is converted to UTC. The tool accepts file bytes through MCP and does not read server file paths. Your AI app must be able to send the base64 payload.
+
+The first call returns a preview with the filename, detected type, size, SHA-256, and test metadata. It makes no WHOOP request and does not return file contents. Review the preview before calling again with `confirm: true`.
+
+A receipt confirms submission, with an optional test ID. WHOOP still processes the report, and you must review and confirm extracted biomarkers in the WHOOP app. If the result is unknown, check Lab History before retrying to avoid duplicate uploads. This upload contract comes from Android client declarations and has only been tested with synthetic files.
+
 ### `whoop_health`
 
-healthspan for a date: WHOOP Age, pace of aging, contributors. EXPERIMENTAL, untested (fields may be missing or misnamed): blood_pressure for a date; afib history (date: a day; cursor: next page); labs: biomarkers and tests (id: one of them).
+healthspan by date: WHOOP Age, aging pace, contributors. EXPERIMENTAL, unverified fields: blood_pressure by date; afib history (date: day; cursor: next page); labs: biomarkers/tests (id: either).
 
 | Input | Type | Notes |
 |---|---|---|
@@ -448,6 +458,19 @@ healthspan for a date: WHOOP Age, pace of aging, contributors. EXPERIMENTAL, unt
 | `date` | string |  |
 | `id` | string |  |
 | `cursor` | string |  |
+
+### `whoop_labs_upload` (changes data)
+
+Upload external bloodwork PDF/PNG/JPEG ≤10 MiB as base64. Requires WHOOP consent/eligibility; finish setup and review results in WHOOP. Untested live. Previews unless confirm:true.
+
+| Input | Type | Notes |
+|---|---|---|
+| `filename` (required) | string |  |
+| `data_base64` (required) | string |  |
+| `test_name` (required) | string |  |
+| `test_date_time` (required) | string | Collection time with explicit UTC offset |
+
+Add `confirm: true` to make the change.
 
 ## Profile, settings and community
 
@@ -505,7 +528,7 @@ Account preferences: journal flags, notification namespaces (false = blocked), A
 
 ### `whoop_preferences_set` (changes data)
 
-Change one account setting, picked by setting: hidden_metric (metric, hidden), stealth (enabled), dashboard (gauges and/or pinned; an omitted one is kept), notification (namespace, enabled), journal_prefs (its three flags), tracked_behaviors (track, untrack; untracking only hides a behaviour, its answers stay), clock_format. Previews unless confirm:true.
+Change one setting: hidden_metric (metric, hidden), stealth (enabled), dashboard (gauges/pinned; omitted list stays), notification (namespace, enabled), journal_prefs (three flags), tracked_behaviors (track/untrack; hides behaviours, keeps answers), clock_format. Previews unless confirm:true.
 
 | Input | Type | Notes |
 |---|---|---|
@@ -536,7 +559,7 @@ Milestone badges and the wear streak: totals, the data streak, top earned badges
 
 ### `whoop_community`
 
-Community and friends. Returns OTHER PEOPLE'S names and scores, read live (never cached). Views: communities (your teams and rank), leaderboard (a community's ranking plus your row, for a day or a 7/30-day average), following (people you follow and their shared scores), snapshot (one person's daily scores), comments (on a snapshot). No social writes.
+OTHER PEOPLE'S names and scores, read live, never cached. communities: teams/rank. leaderboard: team ranking and your row, day or 7/30-day average. following: followed people/shared scores. snapshot: person's daily scores. comments: snapshot comments. No social writes.
 
 | Input | Type | Notes |
 |---|---|---|

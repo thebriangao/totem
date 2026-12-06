@@ -17,7 +17,18 @@ const GROUPS: Array<{ title: string; intro: string; tools: string[] }> = [
   { title: "WHOOP Coach", intro: "Ask WHOOP's own Coach, read past conversations and the outlook, manage what it remembers.", tools: ["whoop_coach_ask", "whoop_coach_history", "whoop_memory", "whoop_memory_set"] },
   { title: "Body", intro: "Weight and body composition, and cycle tracking.", tools: ["whoop_weight", "whoop_weight_log", "whoop_cycle", "whoop_cycle_log"] },
   { title: "Plans and alarms", intro: "The weekly plan and Smart Alarm.", tools: ["whoop_weekly_plan", "whoop_weekly_plan_set", "whoop_smart_alarm", "whoop_smart_alarm_set"] },
-  { title: "Health features", intro: "WHOOP's paid health features. Healthspan is checked on a real account. Blood pressure, AFib history and Advanced Labs are experimental: built without an account that has them, so untested.", tools: ["whoop_health"] },
+  {
+    title: "Health features",
+    intro: [
+      "WHOOP's paid health features. Healthspan is checked on a real account. Blood pressure, AFib history and Advanced Labs are experimental: built without an account that has them, so untested.",
+      "For `whoop_labs_upload`, set the reverse proxy body limit on `/mcp` to at least 27 MiB to support 10 MiB reports, including clients that escape forward slashes in base64 JSON.",
+      "`whoop_labs_upload` uploads one external bloodwork PDF, PNG, or JPEG, up to 10 MiB. Complete Advanced Labs eligibility and consent in the WHOOP app first. The tool does not submit legal consent or bypass MFA.",
+      "Provide `filename`, canonical `data_base64`, `test_name`, and `test_date_time` with an explicit UTC offset. The collection time is converted to UTC. The tool accepts file bytes through MCP and does not read server file paths. Your AI app must be able to send the base64 payload.",
+      "The first call returns a preview with the filename, detected type, size, SHA-256, and test metadata. It makes no WHOOP request and does not return file contents. Review the preview before calling again with `confirm: true`.",
+      "A receipt confirms submission, with an optional test ID. WHOOP still processes the report, and you must review and confirm extracted biomarkers in the WHOOP app. If the result is unknown, check Lab History before retrying to avoid duplicate uploads. This upload contract comes from Android client declarations and has only been tested with synthetic files.",
+    ].join("\n\n"),
+    tools: ["whoop_health", "whoop_labs_upload"],
+  },
   { title: "Profile, settings and community", intro: "Your profile, heart-rate zones, app settings, milestones and teams.", tools: ["whoop_profile", "whoop_profile_update", "whoop_hr_zones_set", "whoop_preferences", "whoop_preferences_set", "whoop_milestones", "whoop_community"] },
   { title: "Anything else", intro: "Any WHOOP endpoint, for what no tool covers yet.", tools: ["whoop_raw"] },
 ];

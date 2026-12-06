@@ -79,9 +79,9 @@ export function registerPreferencesSet(server: McpServer, client: WhoopClient): 
   defineTool(server, {
     name: NAME,
     description:
-      "Change one account setting, picked by setting: hidden_metric (metric, hidden), stealth (enabled), dashboard (gauges and/or " +
-      "pinned; an omitted one is kept), notification (namespace, enabled), journal_prefs (its three flags), tracked_behaviors (track, " +
-      "untrack; untracking only hides a behaviour, its answers stay), clock_format. Previews unless confirm:true.",
+      "Change one setting: hidden_metric (metric, hidden), stealth (enabled), dashboard (gauges/pinned; omitted list stays), " +
+      "notification (namespace, enabled), journal_prefs (three flags), tracked_behaviors (track/untrack; hides behaviours, keeps answers), " +
+      "clock_format. Previews unless confirm:true.",
     input: {
       setting: z.enum(SETTINGS),
       metric: z.enum(HIDDEN_METRICS).optional(),

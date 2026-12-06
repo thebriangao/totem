@@ -73,9 +73,8 @@ export function registerLiftTemplate(server: McpServer, client: WhoopClient): vo
   defineTool(server, {
     name: TOOL,
     description:
-      "Manage your Strength Trainer templates. create: name and exercises. edit: template_key with a new name and/or exercises (the " +
-      "whole list is replaced). copy: copy_from (your template_key or a WHOOP prebuilt_id) into a new template. delete: template_key. " +
-      "Weights need unit. Keys: whoop_lift_library. Previews unless confirm:true.",
+      "Strength Trainer templates. create: name, exercises. edit: template_key, name and/or exercises (replaces the full list). " +
+      "copy: copy_from template_key or WHOOP prebuilt_id. delete: template_key. Keys: whoop_lift_library. Weights need unit. Previews unless confirm:true.",
     input: {
       action: z.enum(["create", "edit", "copy", "delete"]),
       template_key: z.number().int().optional(),

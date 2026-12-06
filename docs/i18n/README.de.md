@@ -8,7 +8,7 @@ Ein Open-Source-MCP-Server, den du selbst betreibst. Ein Befehl richtet alles ei
 <p align="center">
   <a href="https://www.npmjs.com/package/@thebriangao/totem"><img src="https://img.shields.io/npm/v/%40thebriangao%2Ftotem?style=flat-square&labelColor=141414&color=7A9CC6" alt="npm version"></a>
   <a href="https://github.com/thebriangao/totem/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/thebriangao/totem/ci.yml?branch=main&style=flat-square&labelColor=141414&label=tests" alt="tests"></a>
-  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-41%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="41 MCP tools"></a>
+  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-42%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="42 MCP tools"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2024-7A9CC6?style=flat-square&labelColor=141414" alt="Node 24 or newer">
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-7A9CC6?style=flat-square&labelColor=141414" alt="MIT license"></a>
 </p>
@@ -44,7 +44,7 @@ totem verbindet dein WHOOP-Konto mit deinen KI-Apps. Frag nach dem Schlaf der le
 
 Es ist ein kleiner Server, der mit deinen Apps über [MCP](https://modelcontextprotocol.io) spricht und mit WHOOP so wie die WHOOP-App. Du betreibst ihn auf deinem Computer oder auf einem Cloud-Server, der dir gehört.
 
-- **41 Tools.** Erholung, Schlaf, Belastung, Stress, Herzfrequenz, Trends, Workouts, Strength Trainer, Tagebuch, WHOOP Coach, Gewicht, Zyklus-Tracking, Smart Alarm, Profil und Einstellungen. [Alle ansehen](../../TOOLS.md).
+- **42 Tools.** Erholung, Schlaf, Belastung, Stress, Herzfrequenz, Trends, Workouts, Strength Trainer, Tagebuch, WHOOP Coach, Gewicht, Zyklus-Tracking, Smart Alarm, Profil und Einstellungen. [Alle ansehen](../../TOOLS.md).
 - **Nichts ändert sich ohne dein Ja.** Jedes Tool, das schreibt, zeigt zuerst eine Vorschau und wartet auf deine Bestätigung.
 - **Schont den Kontext.** Eine normale Antwort ist etwa 1,5 KB groß, so bleibt Platz für das Gespräch.
 - **Ein Befehl.** `totem local` oder `totem cloud` meldet dich bei WHOOP an und fügt totem zu den KI-Apps hinzu, die es findet.
@@ -206,7 +206,7 @@ Mehr dazu in [SECURITY.md](../../SECURITY.md).
 | `totem status` / `ping` / `logs` | Prüft den Server und seine Anmeldung |
 | `totem deploy` | Deployt diese Version auf deinen Server |
 | `totem update` | Aktualisiert totem (`--check`, `--auto on`) |
-| `totem tools` | Listet die 41 Tools auf |
+| `totem tools` | Listet die 42 Tools auf |
 
 `totem <command> --help` erklärt jeden Befehl.
 

@@ -64,9 +64,8 @@ export function registerWeightLog(server: McpServer, client: WhoopClient): void 
   defineTool(server, {
     name: "whoop_weight_log",
     description:
-      "Add, edit or delete a weight or body-composition reading. weight and lean_mass need unit. add ALWAYS creates a new reading, even " +
-      "on a day that has one; to replace, edit by reading_id (from whoop_weight). The latest reading becomes the profile weight, and " +
-      "deleting a reading never reverts it. No future times. Previews unless confirm:true.",
+      "Add/edit/delete weight or body composition. weight/lean_mass need unit. add ALWAYS creates another reading, even on the same day. " +
+      "Replace via edit + reading_id from whoop_weight. Latest reading sets profile weight; deletion never reverts it. No future times. Previews unless confirm:true.",
     input: {
       action: z.enum(["add", "edit", "delete"]),
       reading_id: z.string().min(1).optional().describe("For edit and delete"),

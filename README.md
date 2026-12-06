@@ -8,7 +8,7 @@ An open-source MCP server you run yourself. One command sets it up.</p>
 <p align="center">
   <a href="https://www.npmjs.com/package/@thebriangao/totem"><img src="https://img.shields.io/npm/v/%40thebriangao%2Ftotem?style=flat-square&labelColor=141414&color=7A9CC6" alt="npm version"></a>
   <a href="https://github.com/thebriangao/totem/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/thebriangao/totem/ci.yml?branch=main&style=flat-square&labelColor=141414&label=tests" alt="tests"></a>
-  <a href="TOOLS.md"><img src="https://img.shields.io/badge/MCP-41%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="41 MCP tools"></a>
+  <a href="TOOLS.md"><img src="https://img.shields.io/badge/MCP-42%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="42 MCP tools"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2024-7A9CC6?style=flat-square&labelColor=141414" alt="Node 24 or newer">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7A9CC6?style=flat-square&labelColor=141414" alt="MIT license"></a>
 </p>
@@ -44,7 +44,7 @@ totem connects your WHOOP account to your AI apps. Ask about last night's sleep,
 
 It is a small server that speaks [MCP](https://modelcontextprotocol.io) to your apps and talks to WHOOP the way the WHOOP app does. You run it on your own computer or on a cloud server you own.
 
-- **41 tools.** Recovery, sleep, strain, stress, heart rate, trends, workouts, Strength Trainer, journal, WHOOP Coach, weight, cycle tracking, Smart Alarm, profile and settings. [See them all](TOOLS.md).
+- **42 tools.** Recovery, sleep, strain, stress, heart rate, trends, workouts, Strength Trainer, journal, WHOOP Coach, weight, cycle tracking, Smart Alarm, profile and settings. [See them all](TOOLS.md).
 - **Nothing changes without a yes.** Every tool that writes shows a preview first and waits for you to confirm.
 - **Light on context.** A default answer is about 1.5 KB, so the tools leave room for the conversation.
 - **One command.** `totem local` or `totem cloud` logs you in to WHOOP and adds totem to the AI apps it finds.
@@ -165,6 +165,8 @@ With a cloud server, each app sends you to totem's sign-in page once. It names t
 
 Afterwards, `totem status` checks the server and its WHOOP login, `totem logs` shows its logs, and `totem deploy` sends it a new version.
 
+External bloodwork uploads require existing WHOOP eligibility and consent. See the [tool reference](TOOLS.md#health-features) for file inputs, review steps, and hosting limits.
+
 ## How it works
 
 <p align="center">
@@ -206,7 +208,7 @@ More in [SECURITY.md](SECURITY.md).
 | `totem status` / `ping` / `logs` | Check the server and its login |
 | `totem deploy` | Deploy this version to your server |
 | `totem update` | Update totem (`--check`, `--auto on`) |
-| `totem tools` | List the 41 tools |
+| `totem tools` | List the 42 tools |
 
 `totem <command> --help` explains each one.
 

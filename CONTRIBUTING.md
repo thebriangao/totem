@@ -29,7 +29,7 @@ src/
 │   ├── oauth_provider.ts  OAuth 2.1 for apps that connect to a server
 │   └── consent_page.ts, connect_page.ts   the two pages a person sees
 ├── tools/
-│   ├── register.ts        the 41 tools, in order
+│   ├── register.ts        registered tools, in order
 │   └── v2/                one file per tool
 ├── projections/v2/      WHOOP's responses turned into the compact shapes tools return
 ├── lib/                 dates, time zones, times as tools take them, install links, helpers
@@ -37,7 +37,7 @@ src/
 └── cli/                 the `totem` command: setup flows, connect, auth, update, the UI kit
 ```
 
-A tool reads from WHOOP through `WhoopClient`, turns the response into a small shape with a projection, and returns it as compact JSON. A tool that writes returns a preview (`will_execute`) unless it gets `confirm: true`, then reads back what it wrote to check it landed.
+A tool reads from WHOOP through `WhoopClient`, turns the response into a small shape with a projection, and returns it as compact JSON. A tool that writes returns a preview (`will_execute`) unless it gets `confirm: true`, then reads back what it wrote when WHOOP exposes the result. Lab uploads return a submission receipt. The member reviews the extracted biomarkers in WHOOP.
 
 ## Rules the tests hold you to
 

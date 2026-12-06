@@ -8,7 +8,7 @@ Un servidor MCP de código abierto que ejecutas tú. Se configura con un solo co
 <p align="center">
   <a href="https://www.npmjs.com/package/@thebriangao/totem"><img src="https://img.shields.io/npm/v/%40thebriangao%2Ftotem?style=flat-square&labelColor=141414&color=7A9CC6" alt="npm version"></a>
   <a href="https://github.com/thebriangao/totem/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/thebriangao/totem/ci.yml?branch=main&style=flat-square&labelColor=141414&label=tests" alt="tests"></a>
-  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-41%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="41 MCP tools"></a>
+  <a href="../../TOOLS.md"><img src="https://img.shields.io/badge/MCP-42%20tools-7A9CC6?style=flat-square&labelColor=141414" alt="42 MCP tools"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2024-7A9CC6?style=flat-square&labelColor=141414" alt="Node 24 or newer">
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-7A9CC6?style=flat-square&labelColor=141414" alt="MIT license"></a>
 </p>
@@ -44,7 +44,7 @@ totem conecta tu cuenta de WHOOP con tus apps de IA. Pregunta cómo dormiste ano
 
 Es un servidor pequeño que habla [MCP](https://modelcontextprotocol.io) con tus apps y se comunica con WHOOP igual que la app de WHOOP. Lo ejecutas en tu ordenador o en un servidor en la nube que sea tuyo.
 
-- **41 herramientas.** Recuperación, sueño, esfuerzo, estrés, frecuencia cardíaca, tendencias, entrenamientos, Strength Trainer, diario, WHOOP Coach, peso, seguimiento del ciclo, Smart Alarm, perfil y ajustes. [Míralas todas](../../TOOLS.md).
+- **42 herramientas.** Recuperación, sueño, esfuerzo, estrés, frecuencia cardíaca, tendencias, entrenamientos, Strength Trainer, diario, WHOOP Coach, peso, seguimiento del ciclo, Smart Alarm, perfil y ajustes. [Míralas todas](../../TOOLS.md).
 - **Nada cambia sin tu sí.** Toda herramienta que escribe muestra antes una vista previa y espera a que confirmes.
 - **Ligero para el contexto.** Una respuesta normal ocupa unos 1,5 KB, así que las herramientas dejan sitio para la conversación.
 - **Un solo comando.** `totem local` o `totem cloud` inicia tu sesión en WHOOP y añade totem a las apps de IA que encuentra.
@@ -206,7 +206,7 @@ Más información en [SECURITY.md](../../SECURITY.md).
 | `totem status` / `ping` / `logs` | Comprueba el servidor y su sesión |
 | `totem deploy` | Despliega esta versión en tu servidor |
 | `totem update` | Actualiza totem (`--check`, `--auto on`) |
-| `totem tools` | Lista las 41 herramientas |
+| `totem tools` | Lista las 42 herramientas |
 
 `totem <command> --help` explica cada uno.
 

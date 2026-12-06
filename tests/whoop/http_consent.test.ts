@@ -1,3 +1,4 @@
+import { MCP_JSON_BODY_LIMIT } from "../../src/lib/labs_upload.js";
 // The password gate (/oauth/consent) and the server's error responses. Both are
 // reachable without credentials, so neither may trust the request's shape.
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -101,7 +102,7 @@ describe("HTTP transport: password gate and error responses", () => {
     expect(malformed.headers.get("content-type")).toMatch(/application\/json/);
     expect(await malformed.json()).toEqual({ jsonrpc: "2.0", error: { code: -32700, message: expect.stringMatching(/parse error/i) }, id: null });
 
-    const oversized = await post(JSON.stringify({ padding: "a".repeat(200_000) }));
+    const oversized = await post(JSON.stringify({ padding: "a".repeat(MCP_JSON_BODY_LIMIT + 1) }));
     expect(oversized.status).toBe(413);
     expect(await oversized.json()).toEqual({ jsonrpc: "2.0", error: { code: -32600, message: expect.stringMatching(/too large/i) }, id: null });
   });
