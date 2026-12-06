@@ -60,6 +60,26 @@ describe("whoop_journal projection", () => {
 });
 
 describe("whoop_journal tool", () => {
+  it("reads a timed answer from the mobile draft with millisecond time and second-based metadata", async () => {
+    const date = "2026-11-28";
+    const row = {
+      behavior_tracker: { id: 100, title: "Work Late" },
+      tracker_input: {
+        journal_entry_id: -2014873686, created_at: 1795932795.943, updated_at: 1795932795.943,
+        behavior_tracker_id: 100, time_input_value: 1795892400000, time_input_label: null,
+        magnitude_input_label: null, magnitude_input_value: null, source: "USER",
+        answered_yes: false, ever_ai_sourced: false,
+      },
+    };
+    const whoop = mockWhoop({ [`/journal-service/v3/journals/drafts/mobile/${date}`]: { journal: { tracked_behaviors: [row] } } });
+    const client = await connect(registerJournal, whoop);
+    const result = await client.callTool({ name: "whoop_journal", arguments: { date } });
+    expect(result.isError).toBeFalsy();
+    const [answer] = parse(result).answered;
+    expect(answer).toMatchObject({ id: 100, yes: false });
+    expect(new Date(answer.time).toISOString()).toBe("2026-11-28T19:00:00.000Z");
+  });
+
   it("defaults to a small answered-rows payload", async () => {
     const whoop = mockWhoop({ [DRAFT]: draft() });
     const client = await connect(registerJournal, whoop);

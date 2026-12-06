@@ -21,6 +21,12 @@ describe("whoop_now projection", () => {
     expect(out).toMatchObject({ state: "workout", sport_name: "Running", activity_id: "a1", duration_min: 30, stress: null, scores: null });
     expect(projectNow({ state: "strange" }, null, null).state).toBe("unknown");
   });
+
+  it.each([1e15, 1e20, "2026-11-28", "2026-11-28T12:30:00"])("omits an unusable upstream instant (%s)", (time) => {
+    const out = projectNow({ startAt: time, latestMetricsProcessed: time }, null, null);
+    expect(out.started_at).toBeNull();
+    expect(out.latest_metrics_at).toBeNull();
+  });
 });
 
 describe("whoop_now tool", () => {

@@ -1,4 +1,30 @@
+import { z } from "zod";
 import { zonedParts } from "./timezone.js";
+
+const MIN_ISO_MS = Date.parse("0000-01-01T00:00:00.000Z");
+const MAX_ISO_MS = Date.parse("9999-12-31T23:59:59.999Z");
+const isoDate = z.iso.date();
+
+/** The output schemas use four-digit UTC years. */
+export function isIsoEpochMs(ms: number): boolean {
+  return ms >= MIN_ISO_MS && ms <= MAX_ISO_MS;
+}
+
+/** Without an offset, Date.parse uses the host's timezone. */
+export function parseOffsetInstantMs(value: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/.test(value)) return null;
+  if (!isoDate.safeParse(value.slice(0, 10)).success) return null;
+  const ms = Date.parse(value);
+  return isIsoEpochMs(ms) ? ms : null;
+}
+
+/** WHOOP epoch milliseconds or offset timestamp → canonical UTC with millisecond precision. */
+export function isoInstant(value: unknown): string | null {
+  if (typeof value === "number") return isIsoEpochMs(value) ? new Date(value).toISOString() : null;
+  if (typeof value !== "string") return null;
+  const ms = parseOffsetInstantMs(value);
+  return ms === null ? null : new Date(ms).toISOString();
+}
 
 export function isoDay(d: Date = new Date()): string {
   // YYYY-MM-DD in the USER's timezone, not the server's. On a UTC host (Fly,

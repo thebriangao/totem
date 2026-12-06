@@ -3,18 +3,11 @@
 // Pure functions over WHOOP's server-driven ("BFF") payloads. Everything keys
 // off stable `type` / `id` values and degrades to null instead of throwing.
 import { byType, findFirst, get, parseDurationMs, parseNumber, str, type Node } from "../../whoop/bff.js";
+export { isoInstant } from "../../lib/dates.js";
 
 export const isNode = (v: unknown): v is Node => typeof v === "object" && v !== null && !Array.isArray(v);
 export const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 export const nodes = (v: unknown): Node[] => arr(v).filter(isNode);
-
-/** WHOOP timestamp ("…+0000", "…-08:00", microseconds) → canonical ISO UTC with ms, or null. */
-export function isoInstant(v: unknown): string | null {
-  if (typeof v === "number" && Number.isFinite(v)) return new Date(v).toISOString();
-  if (typeof v !== "string" || v.trim() === "") return null;
-  const ms = Date.parse(v);
-  return Number.isNaN(ms) ? null : new Date(ms).toISOString();
-}
 
 /** A display number that is not a clock value: "42" → 42, "1,234" → 1234, "0:20" / "--" → null. */
 export function displayNumber(v: unknown): number | null {

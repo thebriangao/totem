@@ -8,6 +8,7 @@ describe("toInstant", () => {
     expect(toInstant("2026-11-20T08:00-08:00")).toBe("2026-11-20T16:00:00.000Z");
     expect(toInstant("2026-11-20T08:00:30.5+0530")).toBe("2026-11-20T02:30:30.500Z");
     expect(toInstant("2026-11-20 08:00z")).toBe("2026-11-20T08:00:00.000Z");
+    expect(toInstant("0000-02-29T08:00Z")).toBe("0000-02-29T08:00:00.000Z");
   });
 
   it("reads a time without an offset on the person's clock, DST included", () => {
@@ -23,4 +24,11 @@ describe("toInstant", () => {
     }
     expect(instantInput().safeParse("2026-11-20T08:00").success).toBe(true);
   });
+
+  it.each(["2026-11-28T12:15+25:00", "0000-01-01T00:00+14:00", "9999-12-31T23:59-01:00"])(
+    "rejects %s when the offset cannot produce a four-digit UTC year", (value) => {
+      expect(instantInput().safeParse(value).success).toBe(false);
+      expect(() => toInstant(value, "UTC", "hr_from")).toThrow(/^hr_from: expected a time like/);
+    },
+  );
 });

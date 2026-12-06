@@ -15,7 +15,7 @@ import { WRITE_DESTRUCTIVE } from "../annotations.js";
 import { JournalLogV2Out } from "../../schemas/journal_v2.js";
 import { preview } from "../../whoop/write_safety.js";
 import { jsonOut } from "../../whoop/json_out.js";
-import { todayIso } from "../../lib/dates.js";
+import { isoInstant, todayIso } from "../../lib/dates.js";
 import { runPaced } from "../../lib/concurrency.js";
 import { projectBehaviorToggles } from "../../projections/settings_v2.js";
 import {
@@ -59,8 +59,6 @@ interface PlannedRow {
   action: "set" | "unset";
   carried: string[];
 }
-
-const iso = (secs: number | undefined) => (secs === undefined ? null : new Date(secs * 1000).toISOString());
 
 /** Drop null/empty fields (previews go out as-is). */
 function compact<T extends Record<string, unknown>>(o: T): Partial<T> {
@@ -187,7 +185,7 @@ export function registerJournalLog(server: McpServer, client: WhoopClient): void
     const requests: Req[] = [];
     let notesPlan: { before: string | null; send: string | null } | null = null;
     const removed: Array<{ date: string; id: number; title: string }> = [];
-    let keptCount = 0;
+    const kept: TrackerRow[] = [];
     if (!full) {
       const byDate = new Map<string, TrackerRow[]>();
       for (const p of planned) byDate.set(p.date, [...(byDate.get(p.date) ?? []), p.row]);
@@ -203,13 +201,11 @@ export function registerJournalLog(server: McpServer, client: WhoopClient): void
       const day = drafts.get(d) ?? parseDraft({}, d);
       const touched = new Set(planned.map((p) => p.spec.id));
       const stored = answeredById(day);
-      const kept: TrackerRow[] = [];
       for (const [id, row] of stored) {
         if (touched.has(id)) continue;
         if (replace_day) removed.push({ date: d, id, title: row.spec.title });
         else kept.push(carryRow(row));
       }
-      keptCount = kept.length;
       // Unset rows are simply left out: the full PUT deletes what it isn't sent.
       const tracker_inputs = [...kept, ...planned.filter((p) => p.action === "set").map((p) => p.row)];
       const send = notes !== undefined ? notes : day.notes;
@@ -234,7 +230,7 @@ export function registerJournalLog(server: McpServer, client: WhoopClient): void
       yes: p.action === "unset" ? null : p.row.answered_yes ?? null,
       value: p.row.magnitude_input_value ?? null,
       label: p.spec.magnitude?.type === "step" ? p.row.magnitude_input_label ?? null : null,
-      time: iso(p.row.time_input_value),
+      time: isoInstant(p.row.time_input_value),
       unset: p.action === "unset" ? true as const : null,
       carried: p.carried,
     }));
@@ -244,7 +240,7 @@ export function registerJournalLog(server: McpServer, client: WhoopClient): void
       const before = (p: PlannedRow) => {
         const s = drafts.get(p.date) ? answeredById(drafts.get(p.date)!).get(p.spec.id)?.input : undefined;
         if (!s) return null;
-        return [s.answered_yes, s.magnitude_input_value, iso(s.time_input_value ?? undefined)].filter((v) => v !== null);
+        return [s.answered_yes, s.magnitude_input_value, isoInstant(s.time_input_value)].filter((v) => v !== null);
       };
       return respond(NAME, JournalLogV2Out, preview("PUT", requests[0]!.path, {
         method: full ? "full: replaces the whole day" : "partial: merge",
@@ -252,7 +248,7 @@ export function registerJournalLog(server: McpServer, client: WhoopClient): void
         dates: dateList,
         changes: planned.map((p, i) => ({ ...compact(rowsOut[i]!), before: before(p) })),
         ...(full
-          ? { notes: { before: notesPlan!.before, after: notesPlan!.send === "" ? null : notesPlan!.send }, other_answers_kept: keptCount, removes: removed.map((r) => r.title) }
+          ? { notes: { before: notesPlan!.before, after: notesPlan!.send === "" ? null : notesPlan!.send }, other_answers_kept: kept.length, removes: removed.map((r) => r.title) }
           : {}),
         ...(warnings.length > 0 ? { warnings } : {}),
       }));
@@ -310,9 +306,16 @@ export function registerJournalLog(server: McpServer, client: WhoopClient): void
         for (const r of removed) {
           if (back.has(r.id)) mismatches.push({ date: d, id: r.id, field: "answered_yes", expected: null, actual: back.get(r.id)!.input.answered_yes });
         }
-        const missingKept = [...answeredById(drafts.get(d) ?? parseDraft({}, d)).keys()]
-          .filter((id) => !replace_day && !planned.some((p) => p.spec.id === id) && !back.has(id));
-        for (const id of missingKept) mismatches.push({ date: d, id, field: "kept_answer", expected: true, actual: false });
+        for (const row of kept) {
+          const id = row.behavior_tracker_id;
+          const got = back.get(id)?.input;
+          const expectedTime = row.time_input_value ?? null;
+          if (!got) {
+            mismatches.push({ date: d, id, field: "kept_answer", expected: true, actual: false });
+          } else if (expectedTime !== got.time_input_value) {
+            mismatches.push({ date: d, id, field: "time", expected: expectedTime, actual: got.time_input_value });
+          }
+        }
       }
     }
     if (mismatches.length > 0) {
